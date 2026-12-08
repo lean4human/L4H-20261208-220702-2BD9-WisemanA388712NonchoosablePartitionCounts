@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nat.Partition 0 contains the empty partition. For n>0 the single part n gives a partition.",
+      "clause": "domain",
+      "conclusion": "The counts range over each partition once.",
+      "definitions": "The part occurrences are retained as a multiset, so repeated values remain distinct occurrences.",
+      "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Partition.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 were independently used to compile the frozen target, pinned definition owners and solution.",
+      "hypotheses": "Only positive parts with sum n are admitted by Mathlib's partition type.",
+      "nonvacuity": "The universe is nonempty for each n, and each partition is counted as one object.",
+      "quantifiers": "For each natural n the finite type Nat.Partition n consists of positive integral multisets summing to n.",
+      "scope_and_credit": "A388712 Name specifies integer partitions. Both filters have exactly this base type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is choosable. The list [1,1] is unchoosable because its two representatives would both have to be 1.",
+      "clause": "representatives",
+      "conclusion": "Negating ChoosableInitial selects exactly the partitions whose intervals have no system of distinct representatives.",
+      "definitions": "The following bound 1 ≤ choose i ∧ choose i ≤ parts.get i is membership in {1,...,part}. Injectivity gives pairwise distinct choices.",
+      "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Partition.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 were independently used to compile the frozen target, pinned definition owners and solution.",
+      "hypotheses": "The same interval occurs separately for each repeated part. Sorting only reorders the intervals.",
+      "nonvacuity": "For n=2 and k=2 the partition [1,1] contributes one on the left, so the negative condition can occur.",
+      "quantifiers": "A choice is indexed by all positions i in the list, including repeated parts.",
+      "scope_and_credit": "A388712 Comments explicitly define choosability and the initial interval. The fixed upstream proof transports the predicate along permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list satisfies the universal condition. [1,1] fails at position 2, whereas [1,2] meets both inequalities.",
+      "clause": "superdiagonal",
+      "conclusion": "Negating Superdiagonal selects precisely the lists failing the required inequality at some position.",
+      "definitions": "The right count uses p.parts.sort (· ≤ ·), the weakly increasing reversed partition. Fin is zero-based and i+1 is the stated one-based threshold.",
+      "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Partition.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 were independently used to compile the frozen target, pinned definition owners and solution.",
+      "hypotheses": "The list may have equal parts, as OEIS permits. The comparison is weak inequality.",
+      "nonvacuity": "The failure is attained for the partition [1,1].",
+      "quantifiers": "The condition ranges over every occurrence from the first through the last.",
+      "scope_and_credit": "A388712 Comments define y_i >= i for all i=1..k. Garrot's A387112 comment proves the corresponding SDR criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k>n, and for k=0<n, no positive partition meets the filter. At (0,0) neither negative predicate holds.",
+      "clause": "fixed-part-count",
+      "conclusion": "The two counts compare the same number-of-parts stratum.",
+      "definitions": "Multiset.card gives the number of occurrences, even when some values coincide.",
+      "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Partition.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 were independently used to compile the frozen target, pinned definition owners and solution.",
+      "hypotheses": "Both predicates are conjoined with the same equality p.parts.card = k.",
+      "nonvacuity": "For n=2,k=2 the sole qualifying partition has two parts.",
+      "quantifiers": "Every pair n,k in the two filters has the same natural k.",
+      "scope_and_credit": "This is the k in A388712 Name and Comments, distinct from the maximum-part statistic in A388713.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (0,0) both counts are 0, matching the printed row. For n=2,k=2 both counts are 1.",
+      "clause": "identity",
+      "conclusion": "The equality is the positive statement of the original conjecture, including every source entry.",
+      "definitions": "The counts use finite filter cardinalities, the two negated predicates and the shared number-of-parts constraint.",
+      "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Partition.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 were independently used to compile the frozen target, pinned definition owners and solution.",
+      "hypotheses": "The source triangle has k≤n. The extended pairs k>n contribute zero to both counts.",
+      "nonvacuity": "The target includes arbitrary n and k with no computational cutoff.",
+      "quantifiers": "Every natural n and k is quantified universally.",
+      "scope_and_credit": "A388712 revision 5 is the original source. The verified Solution.lean directly applies the fixed WisemanA388712.result theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fec1d17ffd0106e5a0d5bcacc97b35651c69e49f2b014b89eea7fba4a9354b0",
+  "repository": "lean4human/L4H-20261208-220702-2BD9-WisemanA388712NonchoosablePartitionCounts",
+  "reviewer_operation": "site-review-_rtKCXXXZnxxlRfCiV2l7kcyyVhC4gv0tM7a-Fr98Hw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A388712 revision 5, Name and Comments: “Triangle read by rows where T(n,k) is the number of integer partitions of n into k parts without choosable initial intervals.” “Conjecture: Also the number of non-superdiagonal reversed partitions of n into k parts, where a sequence (y_1, ..., y_k) is superdiagonal iff y_i >= i for all i = 1..k.” Gus Wiseman inserted the conjecture in OEIS A388712 revision 2 on September 24, 2025 at 02:49:56 EDT. Revision 5 was approved on September 25, 2025. Clément Garrot's August 31, 2026 comment on A387112 gives the general pointwise equivalence by choosing i or using the pigeonhole principle. Negation and restriction to k parts directly imply A388712. The pinned TrureTuring result at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, D5.S1.Words.Compositions.WisemanA388712.result, is a complete formal proof. The fixed OEIS export e7d0073e1821c22d958e90d1f90e08005a00efd6 confirms the wording and Garrot's proof. The frozen manuscript and production translations cover the full stated identity. This is the whole conjecture from A388712, with the same total n and number of parts k on both sides. A388711 is equivalent by taking complements in the same finite set of k-part partitions, so its dossier can be linked to this problem. A387118 sums over all numbers of parts. A388713 counts the positive predicates by largest part and has its own row-zero convention. The latter two have separate source questions and new identifiers in the batch. The given public catalog (528 records), administrator catalog (583 records) and current queue contain no other equivalent numbered target. The one administrator keyword match concerns Agama's sum-divides-product completion of finite sets. Independent compilation against the fetched Target.lean succeeded, and the complete proof uses only propext, Classical.choice and Quot.sound.",
+  "source_digest": "c5e698479ee275f2966e639b18cdde8a6a4554bb78d0fba57803edb5bfbbb81c",
+  "target_id": "proposition"
+}
