@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220702-2BD9-WisemanA388712NonchoosablePartitionCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of nonnegative integers $n$ and $k$, consider the partitions of $n$ into exactly $k$ parts. Is the number whose initial intervals have no system of distinct representatives equal to the number whose increasing list of parts is nonsuperdiagonal?",
+          "title": "Gus Wiseman’s conjecture on nonchoosable and nonsuperdiagonal partitions (OEIS A388712)",
+          "value": "The identity replaces the distinct-representative condition by a test on the sorted parts, while preserving both the total size and the number of parts."
+        },
+        "zh": {
+          "statement": "对任意非负整数 $n$ 和 $k$，在 $n$ 的恰有 $k$ 个部件的整数分拆中，初始区间没有互异代表元系的分拆数，是否等于将部件按非降序排列后不满足超对角条件的分拆数？",
+          "title": "Gus Wiseman 关于无互异代表元与非超对角分拆的猜想（OEIS A388712）",
+          "value": "这个恒等式把互异代表元的存在性转化为对排序后部件的逐项检查，同时保留分拆的总和与部件数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A388712, revision 5, Name and the Comments sentence beginning “Conjecture: Also the number of non-superdiagonal reversed partitions of n into k parts”. The revision 2 diff attributes the insertion to Gus Wiseman on September 24, 2025.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman stated the conjecture in 2025. Clément Garrot gave the pointwise equivalence between choosability and superdiagonality in an August 31, 2026 comment on OEIS A387112. Negating that equivalence and counting partitions with a fixed number of parts gives A388712. TrureTuring formally proves the full count identity in WisemanA388712.result at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29.",
+        "revision": "26cece056d90e70b87b4f425482b53dbcd431c2e",
+        "sha256": "c5e698479ee275f2966e639b18cdde8a6a4554bb78d0fba57803edb5bfbbb81c"
+      },
+      "state": "preparing",
+      "target_digest": "644f0291fa239f9e9f0833057bcca9d91bb1a5f32e0a2e11623559aaabac70aa"
+    }
+  }
 }
