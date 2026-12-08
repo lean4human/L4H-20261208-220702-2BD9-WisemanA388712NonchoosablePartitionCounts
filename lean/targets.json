@@ -24,6 +24,30 @@
           "value": "这个恒等式把互异代表元的存在性转化为对排序后部件的逐项检查，同时保留分拆的总和与部件数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition is choosable and superdiagonal, so the two counts at (0,0) vanish. Both filters are empty for k>n or k=0<n. The cell (2,2) has value 1.",
+        "correspondence": {
+          "conclusion": "The counts of partitions of n into k parts with unchoosable intervals and with nonsuperdiagonal ascending order agree.",
+          "correspondence": "The frozen English manuscript, production Chinese translation and actual Lean target match the original Name and Comments. Both source predicates, negations, cardinality restrictions and index conventions were checked. The accepted request, frozen file and production Lean statement have the same SHA-256.",
+          "definitions": "An integer partition has positive parts, each occurrence carrying an initial interval from 1 to its value. ChoosableInitial requires an injective positive bounded choice. Superdiagonal checks the one-based inequality on the ascending sort. Both counts filter the finite partition universe by the same multiset cardinality k.",
+          "hypotheses": "For all natural n and k. All source triangular entries are covered. Repeated positive parts are allowed.",
+          "reviewer": "site-review-_rtKCXXXZnxxlRfCiV2l7kcyyVhC4gv0tM7a-Fr98Hw",
+          "scope": "This is the whole conjecture from A388712, with the same total n and number of parts k on both sides. A388711 is equivalent by taking complements in the same finite set of k-part partitions, so its dossier can be linked to this problem. A387118 sums over all numbers of parts. A388713 counts the positive predicates by largest part and has its own row-zero convention. The latter two have separate source questions and new identifiers in the batch.",
+          "source_statement": "OEIS A388712 revision 5, Name and Comments: “Triangle read by rows where T(n,k) is the number of integer partitions of n into k parts without choosable initial intervals.” “Conjecture: Also the number of non-superdiagonal reversed partitions of n into k parts, where a sequence (y_1, ..., y_k) is superdiagonal iff y_i >= i for all i = 1..k.”"
+        },
+        "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Partition.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 were independently used to compile the frozen target, pinned definition owners and solution.",
+        "domains": "Natural n and k, positive natural parts with multiplicities, finite lists after sorting, finite sets of partitions.",
+        "evidence": {
+          "audit_sha256": "2d0489d6a4c09b3f83cd4a75f832a511ba8dee678027f89eec60f28d829449b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fec1d17ffd0106e5a0d5bcacc97b35651c69e49f2b014b89eea7fba4a9354b0"
+        },
+        "nonvacuity": "The pair (2,2) has a partition [1,1] with both negative predicates true; the identity extends over all pairs n,k.",
+        "preparer": "site-publication-26cece056d90e70b87b4f425482b53dbcd431c2e",
+        "reviewer": "site-review-_rtKCXXXZnxxlRfCiV2l7kcyyVhC4gv0tM7a-Fr98Hw",
+        "source_sha256": "c5e698479ee275f2966e639b18cdde8a6a4554bb78d0fba57803edb5bfbbb81c",
+        "target_digest": "644f0291fa239f9e9f0833057bcca9d91bb1a5f32e0a2e11623559aaabac70aa"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "26cece056d90e70b87b4f425482b53dbcd431c2e",
         "sha256": "c5e698479ee275f2966e639b18cdde8a6a4554bb78d0fba57803edb5bfbbb81c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "644f0291fa239f9e9f0833057bcca9d91bb1a5f32e0a2e11623559aaabac70aa"
     }
   }
